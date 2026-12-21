@@ -1,0 +1,10 @@
+.venv/
+node_modules/
+.env
+__pycache__/
+*.py[cod]
+build/
+dist/
+data/chroma_db/
+reports/live_fairness_experiments/
+.tsupgrader/

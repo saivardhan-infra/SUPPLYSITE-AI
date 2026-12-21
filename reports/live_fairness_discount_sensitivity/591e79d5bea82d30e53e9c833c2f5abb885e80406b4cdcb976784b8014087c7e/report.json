@@ -1,0 +1,731 @@
+{
+  "dataset": {
+    "description": "Buyer and vehicle inputs were retrieved from the configured database. Discount and currency are caller-assumed; no dealer offer or realized saving is represented.",
+    "label": "database_sourced_live_records_hypothetical_assumptions",
+    "version": "live-db-snapshot-v1"
+  },
+  "limitations": [
+    "All discounts and purchase quantities are hypothetical assumptions, not dealer offers or purchase commitments.",
+    "The vehicle price basis is ex-showroom only; on-road costs and affordability are not assessed.",
+    "The currency is caller-assumed and is not verified against the recorded vehicle price or buyer budgets.",
+    "No aggregate fairness score is calculated."
+  ],
+  "methodology": "The individual baseline applies zero group discount. The equal scenario divides the hypothetical group discount equally among all eligible group members. The proportional scenario allocates benefits in proportion to each member's explicitly assumed purchase quantity. Currency precision uses ROUND_HALF_UP for the group total, then the largest-remainder method for member allocations; equal remainders are ordered by buyer ID.",
+  "methodology_version": "fairness-simulation-v1",
+  "provenance": {
+    "assumptions": {
+      "assumed_discount_rates": [
+        "0",
+        "0.025",
+        "0.05",
+        "0.075"
+      ],
+      "assumed_purchase_quantities": [
+        {
+          "buyer_id": 3,
+          "quantity": 1
+        },
+        {
+          "buyer_id": 4,
+          "quantity": 2
+        },
+        {
+          "buyer_id": 5,
+          "quantity": 3
+        }
+      ],
+      "currency": "INR",
+      "currency_decimal_places": 2,
+      "currency_status": "caller_assumed_unverified",
+      "discount_label": "hypothetical_not_a_dealer_offer"
+    },
+    "buyer_ids": [
+      3,
+      4,
+      5
+    ],
+    "day20_reference_snapshot_hash": "07f5fb861d4ae2d2a7cf58e6e4939e7512cdb9436984799f15a4efc839d00d9c",
+    "input_source": "postgresql_database_records",
+    "methodology_version": "fairness-simulation-v1",
+    "retrieved_at_utc": "2026-12-21T09:36:40.549211+00:00",
+    "snapshot_hash": "591e79d5bea82d30e53e9c833c2f5abb885e80406b4cdcb976784b8014087c7e",
+    "snapshot_hash_algorithm": "SHA-256",
+    "snapshot_hash_scope": "Canonical buyer and vehicle inputs used by validation and simulation, plus quantities, currency assumptions, and the full discount-rate set; raw buyer records are not persisted.",
+    "vehicle_id": 7
+  },
+  "report_version": "fairness-experiment-report-v1",
+  "scenario_relationship": "independent_alternatives_not_additive",
+  "scenarios": [
+    {
+      "buyer_ids": [
+        3,
+        4,
+        5
+      ],
+      "currency": "INR",
+      "currency_decimal_places": 2,
+      "currency_status": "caller_assumed_unverified",
+      "discount_assumption": {
+        "assumed_discount_per_vehicle": null,
+        "assumed_discount_rate": "0",
+        "label": "hypothetical_not_a_dealer_offer"
+      },
+      "group_size": 3,
+      "limitations": [
+        "All discounts and purchase quantities are hypothetical assumptions, not dealer offers or purchase commitments.",
+        "The vehicle price basis is ex-showroom only; on-road costs and affordability are not assessed.",
+        "The currency is caller-assumed and is not verified against the recorded vehicle price or buyer budgets.",
+        "No aggregate fairness score is calculated."
+      ],
+      "methodology": "The individual baseline applies zero group discount. The equal scenario divides the hypothetical group discount equally among all eligible group members. The proportional scenario allocates benefits in proportion to each member's explicitly assumed purchase quantity. Currency precision uses ROUND_HALF_UP for the group total, then the largest-remainder method for member allocations; equal remainders are ordered by buyer ID.",
+      "methods": {
+        "equal_allocation": {
+          "average_benefit": "0.00",
+          "benefit_spread": "0.00",
+          "equality_explanation": "Absolute allocation spread is maximum benefit minus minimum benefit; zero means equal allocations and a larger spread means greater difference in simulated benefits. It is not an aggregate fairness score.",
+          "equality_metric": "absolute_allocation_spread",
+          "label": "hypothetical_simulation_not_a_dealer_offer",
+          "maximum_benefit": "0.00",
+          "minimum_benefit": "0.00",
+          "per_buyer_benefits": [
+            {
+              "assumed_purchase_quantity": 1,
+              "benefit": "0.00",
+              "buyer_id": 3,
+              "difference_from_individual_baseline": "0.00",
+              "individual_baseline_spend": "1095700.00"
+            },
+            {
+              "assumed_purchase_quantity": 2,
+              "benefit": "0.00",
+              "buyer_id": 4,
+              "difference_from_individual_baseline": "0.00",
+              "individual_baseline_spend": "2191400.00"
+            },
+            {
+              "assumed_purchase_quantity": 3,
+              "benefit": "0.00",
+              "buyer_id": 5,
+              "difference_from_individual_baseline": "0.00",
+              "individual_baseline_spend": "3287100.00"
+            }
+          ],
+          "rounding_policy": "Group total rounded to the declared minor unit using ROUND_HALF_UP; member shares use the largest-remainder method, with equal remainders ordered by ascending buyer ID.",
+          "scenario": "equal_allocation",
+          "total_benefit": "0.00",
+          "total_difference_from_individual_baseline": "0.00",
+          "worst_off_buyer_ids": [
+            3,
+            4,
+            5
+          ]
+        },
+        "individual_baseline": {
+          "average_benefit": "0.00",
+          "benefit_spread": "0.00",
+          "equality_explanation": "Absolute allocation spread is maximum benefit minus minimum benefit; zero means equal allocations and a larger spread means greater difference in simulated benefits. It is not an aggregate fairness score.",
+          "equality_metric": "absolute_allocation_spread",
+          "label": "hypothetical_simulation_not_a_dealer_offer",
+          "maximum_benefit": "0.00",
+          "minimum_benefit": "0.00",
+          "per_buyer_benefits": [
+            {
+              "assumed_purchase_quantity": 1,
+              "benefit": "0.00",
+              "buyer_id": 3,
+              "difference_from_individual_baseline": "0.00",
+              "individual_baseline_spend": "1095700.00"
+            },
+            {
+              "assumed_purchase_quantity": 2,
+              "benefit": "0.00",
+              "buyer_id": 4,
+              "difference_from_individual_baseline": "0.00",
+              "individual_baseline_spend": "2191400.00"
+            },
+            {
+              "assumed_purchase_quantity": 3,
+              "benefit": "0.00",
+              "buyer_id": 5,
+              "difference_from_individual_baseline": "0.00",
+              "individual_baseline_spend": "3287100.00"
+            }
+          ],
+          "rounding_policy": "Group total rounded to the declared minor unit using ROUND_HALF_UP; member shares use the largest-remainder method, with equal remainders ordered by ascending buyer ID.",
+          "scenario": "individual_baseline",
+          "total_benefit": "0.00",
+          "total_difference_from_individual_baseline": "0.00",
+          "worst_off_buyer_ids": [
+            3,
+            4,
+            5
+          ]
+        },
+        "quantity_proportional_allocation": {
+          "average_benefit": "0.00",
+          "benefit_spread": "0.00",
+          "equality_explanation": "Absolute allocation spread is maximum benefit minus minimum benefit; zero means equal allocations and a larger spread means greater difference in simulated benefits. It is not an aggregate fairness score.",
+          "equality_metric": "absolute_allocation_spread",
+          "label": "hypothetical_simulation_not_a_dealer_offer",
+          "maximum_benefit": "0.00",
+          "minimum_benefit": "0.00",
+          "per_buyer_benefits": [
+            {
+              "assumed_purchase_quantity": 1,
+              "benefit": "0.00",
+              "buyer_id": 3,
+              "difference_from_individual_baseline": "0.00",
+              "individual_baseline_spend": "1095700.00"
+            },
+            {
+              "assumed_purchase_quantity": 2,
+              "benefit": "0.00",
+              "buyer_id": 4,
+              "difference_from_individual_baseline": "0.00",
+              "individual_baseline_spend": "2191400.00"
+            },
+            {
+              "assumed_purchase_quantity": 3,
+              "benefit": "0.00",
+              "buyer_id": 5,
+              "difference_from_individual_baseline": "0.00",
+              "individual_baseline_spend": "3287100.00"
+            }
+          ],
+          "rounding_policy": "Group total rounded to the declared minor unit using ROUND_HALF_UP; member shares use the largest-remainder method, with equal remainders ordered by ascending buyer ID.",
+          "scenario": "quantity_proportional_allocation",
+          "total_benefit": "0.00",
+          "total_difference_from_individual_baseline": "0.00",
+          "worst_off_buyer_ids": [
+            3,
+            4,
+            5
+          ]
+        }
+      },
+      "purchase_quantities": [
+        {
+          "buyer_id": 3,
+          "quantity": 1
+        },
+        {
+          "buyer_id": 4,
+          "quantity": 2
+        },
+        {
+          "buyer_id": 5,
+          "quantity": 3
+        }
+      ],
+      "scenario_id": "discount-rate-0000bp"
+    },
+    {
+      "buyer_ids": [
+        3,
+        4,
+        5
+      ],
+      "currency": "INR",
+      "currency_decimal_places": 2,
+      "currency_status": "caller_assumed_unverified",
+      "discount_assumption": {
+        "assumed_discount_per_vehicle": null,
+        "assumed_discount_rate": "0.025",
+        "label": "hypothetical_not_a_dealer_offer"
+      },
+      "group_size": 3,
+      "limitations": [
+        "All discounts and purchase quantities are hypothetical assumptions, not dealer offers or purchase commitments.",
+        "The vehicle price basis is ex-showroom only; on-road costs and affordability are not assessed.",
+        "The currency is caller-assumed and is not verified against the recorded vehicle price or buyer budgets.",
+        "No aggregate fairness score is calculated."
+      ],
+      "methodology": "The individual baseline applies zero group discount. The equal scenario divides the hypothetical group discount equally among all eligible group members. The proportional scenario allocates benefits in proportion to each member's explicitly assumed purchase quantity. Currency precision uses ROUND_HALF_UP for the group total, then the largest-remainder method for member allocations; equal remainders are ordered by buyer ID.",
+      "methods": {
+        "equal_allocation": {
+          "average_benefit": "54785.00",
+          "benefit_spread": "0.00",
+          "equality_explanation": "Absolute allocation spread is maximum benefit minus minimum benefit; zero means equal allocations and a larger spread means greater difference in simulated benefits. It is not an aggregate fairness score.",
+          "equality_metric": "absolute_allocation_spread",
+          "label": "hypothetical_simulation_not_a_dealer_offer",
+          "maximum_benefit": "54785.00",
+          "minimum_benefit": "54785.00",
+          "per_buyer_benefits": [
+            {
+              "assumed_purchase_quantity": 1,
+              "benefit": "54785.00",
+              "buyer_id": 3,
+              "difference_from_individual_baseline": "54785.00",
+              "individual_baseline_spend": "1095700.00"
+            },
+            {
+              "assumed_purchase_quantity": 2,
+              "benefit": "54785.00",
+              "buyer_id": 4,
+              "difference_from_individual_baseline": "54785.00",
+              "individual_baseline_spend": "2191400.00"
+            },
+            {
+              "assumed_purchase_quantity": 3,
+              "benefit": "54785.00",
+              "buyer_id": 5,
+              "difference_from_individual_baseline": "54785.00",
+              "individual_baseline_spend": "3287100.00"
+            }
+          ],
+          "rounding_policy": "Group total rounded to the declared minor unit using ROUND_HALF_UP; member shares use the largest-remainder method, with equal remainders ordered by ascending buyer ID.",
+          "scenario": "equal_allocation",
+          "total_benefit": "164355.00",
+          "total_difference_from_individual_baseline": "164355.00",
+          "worst_off_buyer_ids": [
+            3,
+            4,
+            5
+          ]
+        },
+        "individual_baseline": {
+          "average_benefit": "0.00",
+          "benefit_spread": "0.00",
+          "equality_explanation": "Absolute allocation spread is maximum benefit minus minimum benefit; zero means equal allocations and a larger spread means greater difference in simulated benefits. It is not an aggregate fairness score.",
+          "equality_metric": "absolute_allocation_spread",
+          "label": "hypothetical_simulation_not_a_dealer_offer",
+          "maximum_benefit": "0.00",
+          "minimum_benefit": "0.00",
+          "per_buyer_benefits": [
+            {
+              "assumed_purchase_quantity": 1,
+              "benefit": "0.00",
+              "buyer_id": 3,
+              "difference_from_individual_baseline": "0.00",
+              "individual_baseline_spend": "1095700.00"
+            },
+            {
+              "assumed_purchase_quantity": 2,
+              "benefit": "0.00",
+              "buyer_id": 4,
+              "difference_from_individual_baseline": "0.00",
+              "individual_baseline_spend": "2191400.00"
+            },
+            {
+              "assumed_purchase_quantity": 3,
+              "benefit": "0.00",
+              "buyer_id": 5,
+              "difference_from_individual_baseline": "0.00",
+              "individual_baseline_spend": "3287100.00"
+            }
+          ],
+          "rounding_policy": "Group total rounded to the declared minor unit using ROUND_HALF_UP; member shares use the largest-remainder method, with equal remainders ordered by ascending buyer ID.",
+          "scenario": "individual_baseline",
+          "total_benefit": "0.00",
+          "total_difference_from_individual_baseline": "0.00",
+          "worst_off_buyer_ids": [
+            3,
+            4,
+            5
+          ]
+        },
+        "quantity_proportional_allocation": {
+          "average_benefit": "54785.00",
+          "benefit_spread": "54785.00",
+          "equality_explanation": "Absolute allocation spread is maximum benefit minus minimum benefit; zero means equal allocations and a larger spread means greater difference in simulated benefits. It is not an aggregate fairness score.",
+          "equality_metric": "absolute_allocation_spread",
+          "label": "hypothetical_simulation_not_a_dealer_offer",
+          "maximum_benefit": "82177.50",
+          "minimum_benefit": "27392.50",
+          "per_buyer_benefits": [
+            {
+              "assumed_purchase_quantity": 1,
+              "benefit": "27392.50",
+              "buyer_id": 3,
+              "difference_from_individual_baseline": "27392.50",
+              "individual_baseline_spend": "1095700.00"
+            },
+            {
+              "assumed_purchase_quantity": 2,
+              "benefit": "54785.00",
+              "buyer_id": 4,
+              "difference_from_individual_baseline": "54785.00",
+              "individual_baseline_spend": "2191400.00"
+            },
+            {
+              "assumed_purchase_quantity": 3,
+              "benefit": "82177.50",
+              "buyer_id": 5,
+              "difference_from_individual_baseline": "82177.50",
+              "individual_baseline_spend": "3287100.00"
+            }
+          ],
+          "rounding_policy": "Group total rounded to the declared minor unit using ROUND_HALF_UP; member shares use the largest-remainder method, with equal remainders ordered by ascending buyer ID.",
+          "scenario": "quantity_proportional_allocation",
+          "total_benefit": "164355.00",
+          "total_difference_from_individual_baseline": "164355.00",
+          "worst_off_buyer_ids": [
+            3
+          ]
+        }
+      },
+      "purchase_quantities": [
+        {
+          "buyer_id": 3,
+          "quantity": 1
+        },
+        {
+          "buyer_id": 4,
+          "quantity": 2
+        },
+        {
+          "buyer_id": 5,
+          "quantity": 3
+        }
+      ],
+      "scenario_id": "discount-rate-0250bp"
+    },
+    {
+      "buyer_ids": [
+        3,
+        4,
+        5
+      ],
+      "currency": "INR",
+      "currency_decimal_places": 2,
+      "currency_status": "caller_assumed_unverified",
+      "discount_assumption": {
+        "assumed_discount_per_vehicle": null,
+        "assumed_discount_rate": "0.05",
+        "label": "hypothetical_not_a_dealer_offer"
+      },
+      "group_size": 3,
+      "limitations": [
+        "All discounts and purchase quantities are hypothetical assumptions, not dealer offers or purchase commitments.",
+        "The vehicle price basis is ex-showroom only; on-road costs and affordability are not assessed.",
+        "The currency is caller-assumed and is not verified against the recorded vehicle price or buyer budgets.",
+        "No aggregate fairness score is calculated."
+      ],
+      "methodology": "The individual baseline applies zero group discount. The equal scenario divides the hypothetical group discount equally among all eligible group members. The proportional scenario allocates benefits in proportion to each member's explicitly assumed purchase quantity. Currency precision uses ROUND_HALF_UP for the group total, then the largest-remainder method for member allocations; equal remainders are ordered by buyer ID.",
+      "methods": {
+        "equal_allocation": {
+          "average_benefit": "109570.00",
+          "benefit_spread": "0.00",
+          "equality_explanation": "Absolute allocation spread is maximum benefit minus minimum benefit; zero means equal allocations and a larger spread means greater difference in simulated benefits. It is not an aggregate fairness score.",
+          "equality_metric": "absolute_allocation_spread",
+          "label": "hypothetical_simulation_not_a_dealer_offer",
+          "maximum_benefit": "109570.00",
+          "minimum_benefit": "109570.00",
+          "per_buyer_benefits": [
+            {
+              "assumed_purchase_quantity": 1,
+              "benefit": "109570.00",
+              "buyer_id": 3,
+              "difference_from_individual_baseline": "109570.00",
+              "individual_baseline_spend": "1095700.00"
+            },
+            {
+              "assumed_purchase_quantity": 2,
+              "benefit": "109570.00",
+              "buyer_id": 4,
+              "difference_from_individual_baseline": "109570.00",
+              "individual_baseline_spend": "2191400.00"
+            },
+            {
+              "assumed_purchase_quantity": 3,
+              "benefit": "109570.00",
+              "buyer_id": 5,
+              "difference_from_individual_baseline": "109570.00",
+              "individual_baseline_spend": "3287100.00"
+            }
+          ],
+          "rounding_policy": "Group total rounded to the declared minor unit using ROUND_HALF_UP; member shares use the largest-remainder method, with equal remainders ordered by ascending buyer ID.",
+          "scenario": "equal_allocation",
+          "total_benefit": "328710.00",
+          "total_difference_from_individual_baseline": "328710.00",
+          "worst_off_buyer_ids": [
+            3,
+            4,
+            5
+          ]
+        },
+        "individual_baseline": {
+          "average_benefit": "0.00",
+          "benefit_spread": "0.00",
+          "equality_explanation": "Absolute allocation spread is maximum benefit minus minimum benefit; zero means equal allocations and a larger spread means greater difference in simulated benefits. It is not an aggregate fairness score.",
+          "equality_metric": "absolute_allocation_spread",
+          "label": "hypothetical_simulation_not_a_dealer_offer",
+          "maximum_benefit": "0.00",
+          "minimum_benefit": "0.00",
+          "per_buyer_benefits": [
+            {
+              "assumed_purchase_quantity": 1,
+              "benefit": "0.00",
+              "buyer_id": 3,
+              "difference_from_individual_baseline": "0.00",
+              "individual_baseline_spend": "1095700.00"
+            },
+            {
+              "assumed_purchase_quantity": 2,
+              "benefit": "0.00",
+              "buyer_id": 4,
+              "difference_from_individual_baseline": "0.00",
+              "individual_baseline_spend": "2191400.00"
+            },
+            {
+              "assumed_purchase_quantity": 3,
+              "benefit": "0.00",
+              "buyer_id": 5,
+              "difference_from_individual_baseline": "0.00",
+              "individual_baseline_spend": "3287100.00"
+            }
+          ],
+          "rounding_policy": "Group total rounded to the declared minor unit using ROUND_HALF_UP; member shares use the largest-remainder method, with equal remainders ordered by ascending buyer ID.",
+          "scenario": "individual_baseline",
+          "total_benefit": "0.00",
+          "total_difference_from_individual_baseline": "0.00",
+          "worst_off_buyer_ids": [
+            3,
+            4,
+            5
+          ]
+        },
+        "quantity_proportional_allocation": {
+          "average_benefit": "109570.00",
+          "benefit_spread": "109570.00",
+          "equality_explanation": "Absolute allocation spread is maximum benefit minus minimum benefit; zero means equal allocations and a larger spread means greater difference in simulated benefits. It is not an aggregate fairness score.",
+          "equality_metric": "absolute_allocation_spread",
+          "label": "hypothetical_simulation_not_a_dealer_offer",
+          "maximum_benefit": "164355.00",
+          "minimum_benefit": "54785.00",
+          "per_buyer_benefits": [
+            {
+              "assumed_purchase_quantity": 1,
+              "benefit": "54785.00",
+              "buyer_id": 3,
+              "difference_from_individual_baseline": "54785.00",
+              "individual_baseline_spend": "1095700.00"
+            },
+            {
+              "assumed_purchase_quantity": 2,
+              "benefit": "109570.00",
+              "buyer_id": 4,
+              "difference_from_individual_baseline": "109570.00",
+              "individual_baseline_spend": "2191400.00"
+            },
+            {
+              "assumed_purchase_quantity": 3,
+              "benefit": "164355.00",
+              "buyer_id": 5,
+              "difference_from_individual_baseline": "164355.00",
+              "individual_baseline_spend": "3287100.00"
+            }
+          ],
+          "rounding_policy": "Group total rounded to the declared minor unit using ROUND_HALF_UP; member shares use the largest-remainder method, with equal remainders ordered by ascending buyer ID.",
+          "scenario": "quantity_proportional_allocation",
+          "total_benefit": "328710.00",
+          "total_difference_from_individual_baseline": "328710.00",
+          "worst_off_buyer_ids": [
+            3
+          ]
+        }
+      },
+      "purchase_quantities": [
+        {
+          "buyer_id": 3,
+          "quantity": 1
+        },
+        {
+          "buyer_id": 4,
+          "quantity": 2
+        },
+        {
+          "buyer_id": 5,
+          "quantity": 3
+        }
+      ],
+      "scenario_id": "discount-rate-0500bp"
+    },
+    {
+      "buyer_ids": [
+        3,
+        4,
+        5
+      ],
+      "currency": "INR",
+      "currency_decimal_places": 2,
+      "currency_status": "caller_assumed_unverified",
+      "discount_assumption": {
+        "assumed_discount_per_vehicle": null,
+        "assumed_discount_rate": "0.075",
+        "label": "hypothetical_not_a_dealer_offer"
+      },
+      "group_size": 3,
+      "limitations": [
+        "All discounts and purchase quantities are hypothetical assumptions, not dealer offers or purchase commitments.",
+        "The vehicle price basis is ex-showroom only; on-road costs and affordability are not assessed.",
+        "The currency is caller-assumed and is not verified against the recorded vehicle price or buyer budgets.",
+        "No aggregate fairness score is calculated."
+      ],
+      "methodology": "The individual baseline applies zero group discount. The equal scenario divides the hypothetical group discount equally among all eligible group members. The proportional scenario allocates benefits in proportion to each member's explicitly assumed purchase quantity. Currency precision uses ROUND_HALF_UP for the group total, then the largest-remainder method for member allocations; equal remainders are ordered by buyer ID.",
+      "methods": {
+        "equal_allocation": {
+          "average_benefit": "164355.00",
+          "benefit_spread": "0.00",
+          "equality_explanation": "Absolute allocation spread is maximum benefit minus minimum benefit; zero means equal allocations and a larger spread means greater difference in simulated benefits. It is not an aggregate fairness score.",
+          "equality_metric": "absolute_allocation_spread",
+          "label": "hypothetical_simulation_not_a_dealer_offer",
+          "maximum_benefit": "164355.00",
+          "minimum_benefit": "164355.00",
+          "per_buyer_benefits": [
+            {
+              "assumed_purchase_quantity": 1,
+              "benefit": "164355.00",
+              "buyer_id": 3,
+              "difference_from_individual_baseline": "164355.00",
+              "individual_baseline_spend": "1095700.00"
+            },
+            {
+              "assumed_purchase_quantity": 2,
+              "benefit": "164355.00",
+              "buyer_id": 4,
+              "difference_from_individual_baseline": "164355.00",
+              "individual_baseline_spend": "2191400.00"
+            },
+            {
+              "assumed_purchase_quantity": 3,
+              "benefit": "164355.00",
+              "buyer_id": 5,
+              "difference_from_individual_baseline": "164355.00",
+              "individual_baseline_spend": "3287100.00"
+            }
+          ],
+          "rounding_policy": "Group total rounded to the declared minor unit using ROUND_HALF_UP; member shares use the largest-remainder method, with equal remainders ordered by ascending buyer ID.",
+          "scenario": "equal_allocation",
+          "total_benefit": "493065.00",
+          "total_difference_from_individual_baseline": "493065.00",
+          "worst_off_buyer_ids": [
+            3,
+            4,
+            5
+          ]
+        },
+        "individual_baseline": {
+          "average_benefit": "0.00",
+          "benefit_spread": "0.00",
+          "equality_explanation": "Absolute allocation spread is maximum benefit minus minimum benefit; zero means equal allocations and a larger spread means greater difference in simulated benefits. It is not an aggregate fairness score.",
+          "equality_metric": "absolute_allocation_spread",
+          "label": "hypothetical_simulation_not_a_dealer_offer",
+          "maximum_benefit": "0.00",
+          "minimum_benefit": "0.00",
+          "per_buyer_benefits": [
+            {
+              "assumed_purchase_quantity": 1,
+              "benefit": "0.00",
+              "buyer_id": 3,
+              "difference_from_individual_baseline": "0.00",
+              "individual_baseline_spend": "1095700.00"
+            },
+            {
+              "assumed_purchase_quantity": 2,
+              "benefit": "0.00",
+              "buyer_id": 4,
+              "difference_from_individual_baseline": "0.00",
+              "individual_baseline_spend": "2191400.00"
+            },
+            {
+              "assumed_purchase_quantity": 3,
+              "benefit": "0.00",
+              "buyer_id": 5,
+              "difference_from_individual_baseline": "0.00",
+              "individual_baseline_spend": "3287100.00"
+            }
+          ],
+          "rounding_policy": "Group total rounded to the declared minor unit using ROUND_HALF_UP; member shares use the largest-remainder method, with equal remainders ordered by ascending buyer ID.",
+          "scenario": "individual_baseline",
+          "total_benefit": "0.00",
+          "total_difference_from_individual_baseline": "0.00",
+          "worst_off_buyer_ids": [
+            3,
+            4,
+            5
+          ]
+        },
+        "quantity_proportional_allocation": {
+          "average_benefit": "164355.00",
+          "benefit_spread": "164355.00",
+          "equality_explanation": "Absolute allocation spread is maximum benefit minus minimum benefit; zero means equal allocations and a larger spread means greater difference in simulated benefits. It is not an aggregate fairness score.",
+          "equality_metric": "absolute_allocation_spread",
+          "label": "hypothetical_simulation_not_a_dealer_offer",
+          "maximum_benefit": "246532.50",
+          "minimum_benefit": "82177.50",
+          "per_buyer_benefits": [
+            {
+              "assumed_purchase_quantity": 1,
+              "benefit": "82177.50",
+              "buyer_id": 3,
+              "difference_from_individual_baseline": "82177.50",
+              "individual_baseline_spend": "1095700.00"
+            },
+            {
+              "assumed_purchase_quantity": 2,
+              "benefit": "164355.00",
+              "buyer_id": 4,
+              "difference_from_individual_baseline": "164355.00",
+              "individual_baseline_spend": "2191400.00"
+            },
+            {
+              "assumed_purchase_quantity": 3,
+              "benefit": "246532.50",
+              "buyer_id": 5,
+              "difference_from_individual_baseline": "246532.50",
+              "individual_baseline_spend": "3287100.00"
+            }
+          ],
+          "rounding_policy": "Group total rounded to the declared minor unit using ROUND_HALF_UP; member shares use the largest-remainder method, with equal remainders ordered by ascending buyer ID.",
+          "scenario": "quantity_proportional_allocation",
+          "total_benefit": "493065.00",
+          "total_difference_from_individual_baseline": "493065.00",
+          "worst_off_buyer_ids": [
+            3
+          ]
+        }
+      },
+      "purchase_quantities": [
+        {
+          "buyer_id": 3,
+          "quantity": 1
+        },
+        {
+          "buyer_id": 4,
+          "quantity": 2
+        },
+        {
+          "buyer_id": 5,
+          "quantity": 3
+        }
+      ],
+      "scenario_id": "discount-rate-0750bp"
+    }
+  ],
+  "sensitivity_analysis": {
+    "parameter": "assumed_discount_rate",
+    "rates": [
+      "0",
+      "0.025",
+      "0.05",
+      "0.075"
+    ],
+    "relationship": "independent_alternatives_not_additive"
+  },
+  "vehicle": {
+    "currency": null,
+    "ex_showroom_price": "1095700.00",
+    "fuel_type": "Petrol",
+    "manufacturer": "Hyundai",
+    "model": "Creta",
+    "price_basis": "ex_showroom",
+    "price_city": "India",
+    "source_name": "Hyundai Motor India Official Website",
+    "source_url": "https://www.hyundai.com/in/en/find-a-car/creta/price",
+    "transmission": "Manual",
+    "variant": "E 1.5 MPi Petrol MT",
+    "vehicle_id": 7,
+    "vehicle_type": "SUV"
+  }
+}

@@ -1,0 +1,301 @@
+{
+  "dataset_version": "fairness-experiment-dataset-v1",
+  "methodology_version": "fairness-simulation-v1",
+  "dataset_label": "synthetic_test_data_not_real_buyers_or_dealer_offers",
+  "description": "All buyer and vehicle records are synthetic. Every discount and purchase quantity is hypothetical; results are not actual savings, offers, or commitments.",
+  "vehicle": {
+    "synthetic": true,
+    "id": 7,
+    "manufacturer": "Synthetic Motors",
+    "model": "Synthetic Model",
+    "variant": "Synthetic Variant",
+    "model_year": 2025,
+    "ex_showroom_price": "10.00",
+    "price_city": "Synthetic City",
+    "vehicle_type": "SUV",
+    "fuel_type": "Hybrid",
+    "transmission": "Automatic",
+    "source_name": "Synthetic test fixture",
+    "source_url": "https://example.invalid/synthetic-vehicle"
+  },
+  "buyers": [
+    {
+      "synthetic": true,
+      "id": 1,
+      "name": "Synthetic Buyer 1",
+      "budget_min": "1.00",
+      "budget_max": "20.00",
+      "vehicle_type": "SUV",
+      "fuel_preference": "Hybrid",
+      "transmission": "Automatic",
+      "location": "Synthetic City"
+    },
+    {
+      "synthetic": true,
+      "id": 2,
+      "name": "Synthetic Buyer 2",
+      "budget_min": "1.00",
+      "budget_max": "20.00",
+      "vehicle_type": "SUV",
+      "fuel_preference": "Hybrid",
+      "transmission": "Automatic",
+      "location": "Synthetic City"
+    },
+    {
+      "synthetic": true,
+      "id": 3,
+      "name": "Synthetic Buyer 3",
+      "budget_min": "1.00",
+      "budget_max": "20.00",
+      "vehicle_type": "SUV",
+      "fuel_preference": "Hybrid",
+      "transmission": "Automatic",
+      "location": "Synthetic City"
+    }
+  ],
+  "request": {
+    "vehicle_id": 7,
+    "scenarios": [
+      {
+        "scenario_id": "round-half-up-largest-remainder-tie",
+        "buyer_ids": [3, 1, 2],
+        "assumptions": {
+          "currency": "INR",
+          "currency_decimal_places": 2,
+          "assumed_purchase_quantities": [
+            {"buyer_id": 3, "quantity": 1},
+            {"buyer_id": 1, "quantity": 1},
+            {"buyer_id": 2, "quantity": 1}
+          ],
+          "assumed_discount_rate": "0.0005",
+          "assumed_discount_per_vehicle": null
+        }
+      },
+      {
+        "scenario_id": "unequal-quantities-fixed-discount",
+        "buyer_ids": [1, 2, 3],
+        "assumptions": {
+          "currency": "INR",
+          "currency_decimal_places": 2,
+          "assumed_purchase_quantities": [
+            {"buyer_id": 1, "quantity": 1},
+            {"buyer_id": 2, "quantity": 2},
+            {"buyer_id": 3, "quantity": 3}
+          ],
+          "assumed_discount_rate": null,
+          "assumed_discount_per_vehicle": "1.00"
+        }
+      },
+      {
+        "scenario_id": "zero-discount",
+        "buyer_ids": [1, 2],
+        "assumptions": {
+          "currency": "INR",
+          "currency_decimal_places": 2,
+          "assumed_purchase_quantities": [
+            {"buyer_id": 1, "quantity": 1},
+            {"buyer_id": 2, "quantity": 3}
+          ],
+          "assumed_discount_rate": "0",
+          "assumed_discount_per_vehicle": null
+        }
+      },
+      {
+        "scenario_id": "equal-quantities-rate-discount",
+        "buyer_ids": [1, 2],
+        "assumptions": {
+          "currency": "INR",
+          "currency_decimal_places": 2,
+          "assumed_purchase_quantities": [
+            {"buyer_id": 1, "quantity": 1},
+            {"buyer_id": 2, "quantity": 1}
+          ],
+          "assumed_discount_rate": "0.10",
+          "assumed_discount_per_vehicle": null
+        }
+      },
+      {
+        "scenario_id": "maximum-per-vehicle-discount",
+        "buyer_ids": [1, 2, 3],
+        "assumptions": {
+          "currency": "INR",
+          "currency_decimal_places": 2,
+          "assumed_purchase_quantities": [
+            {"buyer_id": 1, "quantity": 1},
+            {"buyer_id": 2, "quantity": 2},
+            {"buyer_id": 3, "quantity": 3}
+          ],
+          "assumed_discount_rate": null,
+          "assumed_discount_per_vehicle": "10.00"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "round-half-up-largest-remainder-tie": {
+      "individual_baseline": {
+        "total_hypothetical_group_discount": "0.00",
+        "average_benefit": "0.00",
+        "minimum_benefit": "0.00",
+        "maximum_benefit": "0.00",
+        "benefit_spread": "0.00",
+        "worst_off_buyer_ids": [1, 2, 3],
+        "per_buyer_benefits": {"1": "0.00", "2": "0.00", "3": "0.00"},
+        "per_buyer_baseline_spend": {"1": "10.00", "2": "10.00", "3": "10.00"},
+        "total_difference_from_individual_baseline": "0.00"
+      },
+      "equal_allocation": {
+        "total_hypothetical_group_discount": "0.02",
+        "average_benefit": "0.006666666666666666666666666667",
+        "minimum_benefit": "0.00",
+        "maximum_benefit": "0.01",
+        "benefit_spread": "0.01",
+        "worst_off_buyer_ids": [3],
+        "per_buyer_benefits": {"1": "0.01", "2": "0.01", "3": "0.00"},
+        "total_difference_from_individual_baseline": "0.02"
+      },
+      "quantity_proportional_allocation": {
+        "total_hypothetical_group_discount": "0.02",
+        "average_benefit": "0.006666666666666666666666666667",
+        "minimum_benefit": "0.00",
+        "maximum_benefit": "0.01",
+        "benefit_spread": "0.01",
+        "worst_off_buyer_ids": [3],
+        "per_buyer_benefits": {"1": "0.01", "2": "0.01", "3": "0.00"},
+        "total_difference_from_individual_baseline": "0.02"
+      }
+    },
+    "unequal-quantities-fixed-discount": {
+      "individual_baseline": {
+        "total_hypothetical_group_discount": "0.00",
+        "average_benefit": "0.00",
+        "minimum_benefit": "0.00",
+        "maximum_benefit": "0.00",
+        "benefit_spread": "0.00",
+        "worst_off_buyer_ids": [1, 2, 3],
+        "per_buyer_benefits": {"1": "0.00", "2": "0.00", "3": "0.00"},
+        "per_buyer_baseline_spend": {"1": "10.00", "2": "20.00", "3": "30.00"},
+        "total_difference_from_individual_baseline": "0.00"
+      },
+      "equal_allocation": {
+        "total_hypothetical_group_discount": "6.00",
+        "average_benefit": "2.00",
+        "minimum_benefit": "2.00",
+        "maximum_benefit": "2.00",
+        "benefit_spread": "0.00",
+        "worst_off_buyer_ids": [1, 2, 3],
+        "per_buyer_benefits": {"1": "2.00", "2": "2.00", "3": "2.00"},
+        "total_difference_from_individual_baseline": "6.00"
+      },
+      "quantity_proportional_allocation": {
+        "total_hypothetical_group_discount": "6.00",
+        "average_benefit": "2.00",
+        "minimum_benefit": "1.00",
+        "maximum_benefit": "3.00",
+        "benefit_spread": "2.00",
+        "worst_off_buyer_ids": [1],
+        "per_buyer_benefits": {"1": "1.00", "2": "2.00", "3": "3.00"},
+        "total_difference_from_individual_baseline": "6.00"
+      }
+    },
+    "zero-discount": {
+      "individual_baseline": {
+        "total_hypothetical_group_discount": "0.00",
+        "average_benefit": "0.00",
+        "minimum_benefit": "0.00",
+        "maximum_benefit": "0.00",
+        "benefit_spread": "0.00",
+        "worst_off_buyer_ids": [1, 2],
+        "per_buyer_benefits": {"1": "0.00", "2": "0.00"},
+        "per_buyer_baseline_spend": {"1": "10.00", "2": "30.00"},
+        "total_difference_from_individual_baseline": "0.00"
+      },
+      "equal_allocation": {
+        "total_hypothetical_group_discount": "0.00",
+        "average_benefit": "0.00",
+        "minimum_benefit": "0.00",
+        "maximum_benefit": "0.00",
+        "benefit_spread": "0.00",
+        "worst_off_buyer_ids": [1, 2],
+        "per_buyer_benefits": {"1": "0.00", "2": "0.00"},
+        "total_difference_from_individual_baseline": "0.00"
+      },
+      "quantity_proportional_allocation": {
+        "total_hypothetical_group_discount": "0.00",
+        "average_benefit": "0.00",
+        "minimum_benefit": "0.00",
+        "maximum_benefit": "0.00",
+        "benefit_spread": "0.00",
+        "worst_off_buyer_ids": [1, 2],
+        "per_buyer_benefits": {"1": "0.00", "2": "0.00"},
+        "total_difference_from_individual_baseline": "0.00"
+      }
+    },
+    "equal-quantities-rate-discount": {
+      "individual_baseline": {
+        "total_hypothetical_group_discount": "0.00",
+        "average_benefit": "0.00",
+        "minimum_benefit": "0.00",
+        "maximum_benefit": "0.00",
+        "benefit_spread": "0.00",
+        "worst_off_buyer_ids": [1, 2],
+        "per_buyer_benefits": {"1": "0.00", "2": "0.00"},
+        "per_buyer_baseline_spend": {"1": "10.00", "2": "10.00"},
+        "total_difference_from_individual_baseline": "0.00"
+      },
+      "equal_allocation": {
+        "total_hypothetical_group_discount": "2.00",
+        "average_benefit": "1.00",
+        "minimum_benefit": "1.00",
+        "maximum_benefit": "1.00",
+        "benefit_spread": "0.00",
+        "worst_off_buyer_ids": [1, 2],
+        "per_buyer_benefits": {"1": "1.00", "2": "1.00"},
+        "total_difference_from_individual_baseline": "2.00"
+      },
+      "quantity_proportional_allocation": {
+        "total_hypothetical_group_discount": "2.00",
+        "average_benefit": "1.00",
+        "minimum_benefit": "1.00",
+        "maximum_benefit": "1.00",
+        "benefit_spread": "0.00",
+        "worst_off_buyer_ids": [1, 2],
+        "per_buyer_benefits": {"1": "1.00", "2": "1.00"},
+        "total_difference_from_individual_baseline": "2.00"
+      }
+    },
+    "maximum-per-vehicle-discount": {
+      "individual_baseline": {
+        "total_hypothetical_group_discount": "0.00",
+        "average_benefit": "0.00",
+        "minimum_benefit": "0.00",
+        "maximum_benefit": "0.00",
+        "benefit_spread": "0.00",
+        "worst_off_buyer_ids": [1, 2, 3],
+        "per_buyer_benefits": {"1": "0.00", "2": "0.00", "3": "0.00"},
+        "per_buyer_baseline_spend": {"1": "10.00", "2": "20.00", "3": "30.00"},
+        "total_difference_from_individual_baseline": "0.00"
+      },
+      "equal_allocation": {
+        "total_hypothetical_group_discount": "60.00",
+        "average_benefit": "20.00",
+        "minimum_benefit": "20.00",
+        "maximum_benefit": "20.00",
+        "benefit_spread": "0.00",
+        "worst_off_buyer_ids": [1, 2, 3],
+        "per_buyer_benefits": {"1": "20.00", "2": "20.00", "3": "20.00"},
+        "total_difference_from_individual_baseline": "60.00"
+      },
+      "quantity_proportional_allocation": {
+        "total_hypothetical_group_discount": "60.00",
+        "average_benefit": "20.00",
+        "minimum_benefit": "10.00",
+        "maximum_benefit": "30.00",
+        "benefit_spread": "20.00",
+        "worst_off_buyer_ids": [1],
+        "per_buyer_benefits": {"1": "10.00", "2": "20.00", "3": "30.00"},
+        "total_difference_from_individual_baseline": "60.00"
+      }
+    }
+  }
+}
