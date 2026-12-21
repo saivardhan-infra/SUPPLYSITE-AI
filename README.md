@@ -1,4 +1,4 @@
-# Suplicit AI – A RAG-Grounded Multi-Agent Framework for Fair Collective Vehicle Purchasing
+# Supplysite AI – A RAG-Grounded Multi-Agent Framework for Fair Collective Vehicle Purchasing
 
 Suplicit AI is a research prototype for exploring collective vehicle purchasing. It combines buyer profiles, rule-based group and vehicle analysis, retrieval-grounded negotiation strategies, and fairness simulations in a FastAPI backend with a React dashboard.
 
